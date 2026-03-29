@@ -1,0 +1,232 @@
+/* --- 1. THIẾT LẬP HỆ THỐNG BIẾN & PHÔNG CHỮ --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --primary: #4338ca;       /* Indigo 700 */
+    --primary-light: #eef2ff;
+    --success: #10b981;       /* Emerald 500 */
+    --danger: #ef4444;        /* Red 500 */
+    --warning: #f59e0b;       /* Amber 500 */
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-400: #94a3b8;
+    --slate-600: #475569;
+    --slate-800: #1e293b;
+    --radius-lg: 24px;
+    --radius-md: 12px;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+/* --- 2. RESET CƠ BẢN --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f1f5f9;
+    color: var(--slate-800);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 3. NAVIGATION (TABS) --- */
+nav {
+    background: white;
+    user-select: none;
+}
+
+nav button {
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--slate-400);
+    position: relative;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.tab-active {
+    color: var(--primary) !important;
+    background-color: var(--primary-light);
+}
+
+.tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--primary);
+}
+
+/* --- 4. CẤU TRÚC FORM NHẬP LIỆU --- */
+.input-field {
+    width: 100%;
+    border: 2px solid var(--slate-200);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    background-color: white;
+}
+
+.input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.1);
+}
+
+/* --- 5. SƠ ĐỒ PHÒNG (ROOM CARDS) --- */
+.room-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.room-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--radius-lg);
+    background: white;
+    border: 1px solid var(--slate-200);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    position: relative;
+    cursor: pointer;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Trạng thái màu sắc Border-top */
+.border-emerald-500 { border-top: 8px solid var(--success) !important; }
+.border-red-500 { border-top: 8px solid var(--danger) !important; }
+.border-amber-400 { border-top: 8px solid var(--warning) !important; }
+
+/* --- 6. BÁO CÁO (4 SECTIONS) --- */
+.report-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--slate-200);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+/* Định dạng Bảng */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 12px 16px;
+    background-color: var(--slate-50);
+    color: var(--slate-600);
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 2px solid var(--slate-100);
+}
+
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--slate-100);
+}
+
+tr:hover td {
+    background-color: var(--slate-50);
+}
+
+/* Chỉ số Dashboard (Section 2) */
+#stat-revenue, #stat-occupancy, #stat-guest-count {
+    letter-spacing: -0.025em;
+}
+
+/* Cảnh báo (Section 3) */
+#warning-list div {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+#warning-list div:hover {
+    background-color: #fee2e2;
+    transform: scale(1.02);
+}
+
+/* Điều hướng Quick View (Section 1) */
+#quick-view-label {
+    display: inline-block;
+    color: var(--primary);
+    background: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--slate-200);
+}
+
+/* --- 7. HIỆU ỨNG CHUYỂN TAB --- */
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 8. TỐI ƯU DI ĐỘNG --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .room-card {
+        padding: 1rem;
+        min-height: 120px;
+    }
+
+    nav button {
+        padding: 12px 4px !important;
+        font-size: 0.75rem;
+    }
+
+    .report-card {
+        border-radius: 16px;
+    }
+
+    .input-field {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Scrollbar mượt mà cho trình duyệt */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--slate-100);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--slate-400);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--slate-600);
+}
+
+/* Biểu đồ */
+canvas {
+    max-width: 100% !important;
+}
